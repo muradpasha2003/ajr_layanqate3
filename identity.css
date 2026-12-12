@@ -100,6 +100,11 @@
     --muted: var(--ink-faint);
     --text: var(--ink);
 
+    /* Poster studio: these were used by poster.css and never defined, so the
+       workspace fell back to a single column and the page had no base surface. */
+    --color-poster-bg: var(--night);
+    --sidebar-width: clamp(260px, 23vw, 340px);
+
     --color-amber-glow: rgba(216, 178, 115, 0.10);
     --color-beam-cool: rgba(120, 140, 190, 0.06);
 

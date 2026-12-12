@@ -3,16 +3,12 @@
    Extracted from admin.html <style> block to enable CSP without unsafe-inline
    ═══════════════════════════════════════════════════════════════════════════ */
 
+/* Tokens come from identity.css, which loads after this file. Only the two
+   names this sheet invented are declared here; everything else is the night
+   palette, so the admin panel cannot drift from the public pages. */
 :root {
-    --color-bg: #faf8f5;
-    --color-card: #ffffff;
-    --color-border: #e8e4dc;
-    --color-text: #2d3436;
-    --color-muted: #636e72;
-    --color-success: #27ae60;
-    --color-danger: #c0392b;
-    --color-warning: #f39c12;
-    --font-primary: 'Noto Naskh Arabic', serif;
+    --color-card: var(--surface);
+    --color-warning: var(--gold);
 }
 
 * {
@@ -65,7 +61,7 @@ header h1 {
 
 .stat-label {
     font-size: 0.875rem;
-    color: var(--color-muted);
+    color: var(--color-text-muted);
 }
 
 /* Login Section */
@@ -117,23 +113,23 @@ header h1 {
 }
 
 .btn-primary {
-    background: var(--color-success);
-    color: white;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
     width: 100%;
 }
 
 .btn-primary:hover {
-    background: #219a52;
+    background: var(--color-accent-hover);
 }
 
 .btn-success {
     background: var(--color-success);
-    color: white;
+    color: var(--color-gold-ink);
 }
 
 .btn-danger {
     background: var(--color-danger);
-    color: white;
+    color: var(--color-gold-ink);
 }
 
 .btn-sm {
@@ -161,7 +157,7 @@ header h1 {
     align-items: center;
     margin-bottom: 1rem;
     font-size: 0.875rem;
-    color: var(--color-muted);
+    color: var(--color-text-muted);
 }
 
 .content-type-badge {
@@ -173,15 +169,15 @@ header h1 {
 
 .original-message {
     padding: 1rem;
-    background: #f5f5f5;
+    background: var(--surface-raised);
     border-radius: 8px;
     margin-bottom: 1rem;
-    border-inline-start: 4px solid var(--color-muted);
+    border-inline-start: 4px solid var(--color-text-muted);
 }
 
 .original-message-label {
     font-size: 0.75rem;
-    color: var(--color-muted);
+    color: var(--color-text-muted);
     margin-bottom: 0.5rem;
 }
 
@@ -204,7 +200,7 @@ header h1 {
 
 .correction-label {
     font-size: 0.875rem;
-    color: var(--color-muted);
+    color: var(--color-text-muted);
     margin-bottom: 0.5rem;
 }
 
@@ -217,11 +213,11 @@ header h1 {
 .empty-state {
     text-align: center;
     padding: 3rem;
-    color: var(--color-muted);
+    color: var(--color-text-muted);
 }
 
 .error-message {
-    background: #fce4ec;
+    background: rgba(224, 138, 125, 0.12);
     color: var(--color-danger);
     padding: 1rem;
     border-radius: 8px;
@@ -230,7 +226,7 @@ header h1 {
 }
 
 .success-message {
-    background: #e8f5e9;
+    background: rgba(123, 197, 154, 0.12);
     color: var(--color-success);
     padding: 1rem;
     border-radius: 8px;
@@ -245,7 +241,7 @@ header h1 {
 .loading {
     text-align: center;
     padding: 2rem;
-    color: var(--color-muted);
+    color: var(--color-text-muted);
 }
 
 .refresh-btn {
@@ -290,7 +286,7 @@ header h1 {
 }
 
 .text-muted {
-    color: var(--color-muted);
+    color: var(--color-text-muted);
 }
 
 .mt-1 {
@@ -307,7 +303,7 @@ header h1 {
     inset-inline-start: -4px;
     width: 10px;
     height: 10px;
-    background-color: #e74c3c;
+    background-color: var(--color-danger);
     border-radius: 50%;
     border: 2px solid white;
     display: inline-block;
@@ -331,8 +327,8 @@ header h1 {
 }
 
 .btn-analytics {
-    background: #219a52;
-    color: white;
+    background: var(--color-success);
+    color: var(--color-gold-ink);
     text-decoration: none;
     padding: 8px 16px;
     border-radius: 8px;
@@ -371,7 +367,7 @@ header h1 {
 
 .feedback-total {
     font-size: 0.8rem;
-    color: var(--color-muted);
+    color: var(--color-text-muted);
     margin-inline-end: auto;
 }
 
@@ -383,8 +379,8 @@ header h1 {
     /* stylelint-disable-next-line property-disallowed-list -- translateX(-50%) centering pair, see #72 */
     left: 50%;
     transform: translateX(-50%);
-    background: #27ae60;
-    color: white;
+    background: var(--color-success);
+    color: var(--color-gold-ink);
     padding: 10px 24px;
     border-radius: 999px;
     font-size: 0.9rem;
@@ -479,7 +475,7 @@ header h1 {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #27ae60;
+    background: var(--color-success);
     animation: pulse-dot 2s ease-in-out infinite;
 }
 
@@ -489,7 +485,7 @@ header h1 {
 }
 
 .realtime-label {
-    color: var(--color-muted);
+    color: var(--color-text-muted);
     font-weight: 500;
 }
 
@@ -510,23 +506,23 @@ header h1 {
 }
 
 .section-badge-ga4 {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: rgba(123, 197, 154, 0.12);
+    color: var(--color-success);
 }
 
 .section-badge-custom {
-    background: #e3f2fd;
-    color: #1565c0;
+    background: rgba(216, 178, 115, 0.10);
+    color: var(--color-accent);
 }
 
 .ga-warning {
-    background: #fff3e0;
-    border: 1px solid #ffe0b2;
+    background: rgba(216, 178, 115, 0.10);
+    border: 1px solid rgba(216, 178, 115, 0.14);
     border-radius: var(--radius-md);
     padding: var(--space-md) var(--space-lg);
     margin-bottom: var(--space-lg);
     font-size: var(--font-size-sm);
-    color: #e65100;
+    color: var(--color-warning);
 }
 
 .ga-warning code {
@@ -553,23 +549,23 @@ header h1 {
 }
 
 .insight-success {
-    background: #e8f5e9;
-    border-inline-start: 4px solid #4caf50;
+    background: rgba(123, 197, 154, 0.12);
+    border-inline-start: 4px solid var(--color-success);
 }
 
 .insight-warning {
-    background: #fff3e0;
-    border-inline-start: 4px solid #ff9800;
+    background: rgba(216, 178, 115, 0.10);
+    border-inline-start: 4px solid var(--color-warning);
 }
 
 .insight-info {
-    background: #e3f2fd;
-    border-inline-start: 4px solid #2196f3;
+    background: rgba(216, 178, 115, 0.10);
+    border-inline-start: 4px solid var(--color-accent);
 }
 
 .update-time {
     font-size: 0.75rem;
-    color: var(--color-muted);
+    color: var(--color-text-muted);
     margin-inline-end: var(--space-md);
 }
 
@@ -577,7 +573,7 @@ header h1 {
     font-size: var(--font-size-sm);
     font-weight: 600;
     margin: var(--space-md) 0 var(--space-xs);
-    color: var(--color-muted);
+    color: var(--color-text-muted);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -591,7 +587,7 @@ header h1 {
 }
 .admin-relation {
     font-size: 0.85rem;
-    color: #8b7961;
+    color: var(--color-text-muted);
     margin-top: 4px;
 }
 .admin-actions-spaced {
@@ -608,10 +604,10 @@ header h1 {
     text-decoration: underline;
 }
 .admin-links-current a {
-    color: #666;
+    color: var(--color-text-muted);
 }
 .admin-links-proposed a {
-    color: #8c6a35;
+    color: var(--color-accent);
 }
 .admin-edit-row {
     display: flex;
@@ -622,7 +618,7 @@ header h1 {
 .admin-link-url {
     padding: 6px;
     font-size: 0.85rem;
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-border);
     border-radius: 6px;
 }
 .admin-link-title {
@@ -638,7 +634,7 @@ header h1 {
     border: 1px solid rgba(200, 166, 115, 0.25);
     border-radius: 16px;
     padding: 20px;
-    background: var(--color-surface, #fff);
+    background: var(--color-surface, var(--surface));
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
     margin-bottom: 20px;
     display: flex;
@@ -649,13 +645,13 @@ header h1 {
     display: flex;
     justify-content: space-between;
     font-size: 0.85rem;
-    color: #8c6a35;
+    color: var(--color-accent);
     border-bottom: 1px solid rgba(200, 166, 115, 0.1);
     padding-bottom: 10px;
 }
 .admin-meta-badge {
     background: rgba(200, 166, 115, 0.1);
-    color: #8c6a35;
+    color: var(--color-accent);
     padding: 2px 10px;
     border-radius: 50px;
     font-weight: bold;
@@ -668,12 +664,12 @@ header h1 {
     color: var(--color-text-primary);
 }
 .admin-target a {
-    color: #8c6a35;
+    color: var(--color-accent);
     text-decoration: underline;
 }
 .admin-byline {
     font-size: 0.85rem;
-    color: #666;
+    color: var(--color-text-muted);
     display: flex;
     gap: 12px;
 }
@@ -684,10 +680,10 @@ header h1 {
     margin-top: 8px;
 }
 .diff-section {
-    border: 1px solid #eee;
+    border: 1px solid var(--surface-raised);
     border-radius: 12px;
     overflow: hidden;
-    background: #fafafa;
+    background: var(--surface-raised);
 }
 .diff-section.is-changed {
     border-color: rgba(200, 166, 115, 0.3);
@@ -697,26 +693,26 @@ header h1 {
     padding: 8px 14px;
     font-weight: bold;
     font-size: 0.9rem;
-    background: #eee;
+    background: var(--surface-raised);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: #555;
+    color: var(--color-text-secondary);
 }
 .diff-header.is-changed {
     background: rgba(200, 166, 115, 0.08);
-    color: #8c6a35;
+    color: var(--color-accent);
 }
 .diff-badge {
     font-size: 0.75rem;
     font-weight: normal;
-    background: #bbb;
-    color: white;
+    background: var(--color-border);
+    color: var(--color-gold-ink);
     padding: 2px 8px;
     border-radius: 50px;
 }
 .diff-badge.is-changed {
-    background: #c8a673;
+    background: var(--color-accent);
 }
 .diff-body {
     padding: 14px;
@@ -734,11 +730,11 @@ header h1 {
 }
 .diff-col-label {
     font-size: 0.75rem;
-    color: #888;
+    color: var(--color-text-muted);
     margin-bottom: 4px;
 }
 .diff-col-label--proposed {
-    color: #8c6a35;
+    color: var(--color-accent);
 }
 .diff-current,
 .diff-proposed {
@@ -749,14 +745,14 @@ header h1 {
     white-space: pre-wrap;
 }
 .diff-current {
-    background: #f5f5f5;
-    color: #777;
-    border-inline-start: 3px solid #ccc;
+    background: var(--surface-raised);
+    color: var(--color-text-muted);
+    border-inline-start: 3px solid var(--color-border);
 }
 .diff-proposed {
-    background: #fffdf5;
-    color: #5c4a35;
-    border-inline-start: 3px solid #c8a673;
+    background: var(--surface-raised);
+    color: var(--color-text-secondary);
+    border-inline-start: 3px solid var(--color-accent);
 }
 .diff-links-current,
 .diff-links-proposed {
@@ -766,14 +762,14 @@ header h1 {
     min-height: 40px;
 }
 .diff-links-current {
-    background: #f5f5f5;
-    color: #777;
-    border-inline-start: 3px solid #ccc;
+    background: var(--surface-raised);
+    color: var(--color-text-muted);
+    border-inline-start: 3px solid var(--color-border);
 }
 .diff-links-proposed {
-    background: #fffdf5;
-    color: #5c4a35;
-    border-inline-start: 3px solid #c8a673;
+    background: var(--surface-raised);
+    color: var(--color-text-secondary);
+    border-inline-start: 3px solid var(--color-accent);
 }
 .diff-links-current ul,
 .diff-links-proposed ul {
@@ -781,11 +777,11 @@ header h1 {
     padding-inline-start: 18px;
 }
 .diff-links-current a {
-    color: #666;
+    color: var(--color-text-muted);
     text-decoration: underline;
 }
 .diff-links-proposed a {
-    color: #8c6a35;
+    color: var(--color-accent);
     text-decoration: underline;
 }
 .diff-edit-wrap {
@@ -796,7 +792,7 @@ header h1 {
     font-weight: bold;
     display: block;
     margin-bottom: 4px;
-    color: #666;
+    color: var(--color-text-muted);
 }
 .diff-edit-label--spaced {
     margin-bottom: 6px;
@@ -805,7 +801,7 @@ header h1 {
     width: 100%;
     padding: 8px;
     font-size: 0.85rem;
-    border: 1px solid #c8a673;
+    border: 1px solid var(--color-accent);
     border-radius: 8px;
     box-sizing: border-box;
     resize: vertical;
@@ -820,11 +816,11 @@ header h1 {
     display: flex;
     gap: 10px;
     justify-content: flex-end;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--surface-raised);
     padding-top: 14px;
 }
 .admin-approve-btn {
-    background: var(--color-accent, #8c6a35);
+    background: var(--color-accent, var(--color-accent));
     color: var(--color-on-accent);
     padding: 8px 24px;
     border: none;
@@ -837,10 +833,10 @@ header h1 {
     gap: 6px;
 }
 .admin-reject-btn {
-    background: #fff;
-    color: #d9534f;
+    background: var(--surface);
+    color: var(--color-danger);
     padding: 8px 20px;
-    border: 1px solid #d9534f;
+    border: 1px solid var(--color-danger);
     border-radius: 8px;
     font-size: 0.9rem;
     cursor: pointer;
@@ -859,5 +855,5 @@ header h1 {
 }
 .admin-pager span {
     font-size: 0.85rem;
-    color: var(--color-muted);
+    color: var(--color-text-muted);
 }

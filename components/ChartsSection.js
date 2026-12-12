@@ -1,3 +1,14 @@
+
+// Palette comes from identity.css so the canvas moves with the tokens.
+const cssToken = (name, fallback) => {
+    try {
+        const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return v || fallback;
+    } catch {
+        return fallback;
+    }
+};
+
 let genderChart = null;
 let ageChart = null;
 let decadeChart = null;
@@ -62,9 +73,9 @@ export function renderChartsSection(container, stats) {
   if (ageChart) ageChart.destroy();
   if (decadeChart) decadeChart.destroy();
 
-  const accentPrimary = getThemeColor('--color-accent-primary', '#8c6a35');
-  const accentHover = getThemeColor('--color-accent-hover', '#74562b');
-  const gold = getThemeColor('--color-gold', '#c8a673');
+  const accentPrimary = getThemeColor('--color-accent-primary', cssToken('--gold', '#d8b273'));
+  const accentHover = getThemeColor('--color-accent-hover', cssToken('--gold', '#d8b273'));
+  const gold = getThemeColor('--color-gold', cssToken('--gold-strong', '#e0c08a'));
 
   genderChart = new Chart(genderCtx, {
     type: 'pie',

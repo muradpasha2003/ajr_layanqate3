@@ -11,6 +11,17 @@ import { GlowEffects } from './GlowEffects.js?v=20260523';
 import { TreeAnimations } from './TreeAnimations.js?v=20260523';
 import { RealtimeEngine } from './RealtimeEngine.js?v=20260523';
 
+// Palette comes from identity.css so the canvas moves with the tokens.
+const cssToken = (name, fallback) => {
+    try {
+        const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return v || fallback;
+    } catch {
+        return fallback;
+    }
+};
+
+
 export class TreeView {
     constructor(canvasId) {
         this.canvas = document.getElementById(canvasId);
@@ -399,8 +410,8 @@ export class TreeView {
 
             // Star tip glow
             const starGlow = this.ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.2);
-            starGlow.addColorStop(0, '#ffffff');
-            starGlow.addColorStop(0.5, '#fbf2d8');
+            starGlow.addColorStop(0, cssToken('--ink', '#f4eee2'));
+            starGlow.addColorStop(0.5, cssToken('--ink', '#f4eee2'));
             starGlow.addColorStop(1, 'rgba(200, 166, 115, 0)');
             this.ctx.fillStyle = starGlow;
             this.ctx.beginPath();

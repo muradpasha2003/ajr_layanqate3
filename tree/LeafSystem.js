@@ -1,3 +1,14 @@
+
+// Palette comes from identity.css so the canvas moves with the tokens.
+const cssToken = (name, fallback) => {
+    try {
+        const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return v || fallback;
+    } catch {
+        return fallback;
+    }
+};
+
 /**
  * LeafSystem.js (Upgraded Cinematic Version)
  * Employs offscreen canvas pre-rendering to cache foliage asset textures.
@@ -73,7 +84,7 @@ export class LeafSystem {
         const lightness = 22;  // darkened for depth haze
 
         // Pre-render soft drop shadow for depth atmospheric blending
-        ctx.shadowColor = 'rgba(11, 20, 36, 0.45)';
+        ctx.shadowColor = 'rgba(13, 15, 22, 0.45)';
         ctx.shadowBlur = 6;
         ctx.shadowOffsetX = 1;
         ctx.shadowOffsetY = 2;
@@ -260,8 +271,8 @@ export class LeafSystem {
     drawVectorStar(ctx, size) {
         // Softened golden gradient to reduce visual glare
         const metallicGold = ctx.createLinearGradient(-size, -size, size, size);
-        metallicGold.addColorStop(0, '#e5d3b3'); // Softer cream gold
-        metallicGold.addColorStop(0.5, '#b8945f'); // Warm mid brass
+        metallicGold.addColorStop(0, cssToken('--gold-strong', '#e0c08a')); // Softer cream gold
+        metallicGold.addColorStop(0.5, cssToken('--gold', '#d8b273')); // Warm mid brass
         metallicGold.addColorStop(1, '#785628'); // Muted bronze shadow
 
         ctx.beginPath();
@@ -276,7 +287,7 @@ export class LeafSystem {
         ctx.fill();
 
         // Center sparkle core (toned down to soft cream gold highlight)
-        ctx.fillStyle = '#fbf2d8';
+        ctx.fillStyle = cssToken('--ink', '#f4eee2');
         ctx.beginPath();
         ctx.arc(0, 0, size * 0.22, 0, Math.PI * 2);
         ctx.fill();
@@ -306,7 +317,7 @@ export class LeafSystem {
         }
 
         // Amber core
-        ctx.fillStyle = '#c8a673';
+        ctx.fillStyle = cssToken('--gold', '#d8b273');
         ctx.beginPath();
         ctx.arc(0, 0, size * 0.25, 0, Math.PI * 2);
         ctx.fill();

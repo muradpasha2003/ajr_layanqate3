@@ -7,10 +7,9 @@
 
 body.poster-page-root {
     background-color: var(--color-poster-bg);
-    background-image: 
-        radial-gradient(circle at 10% 20%, rgba(140, 106, 53, 0.15), transparent 45%),
-        radial-gradient(circle at 90% 80%, rgba(27, 45, 70, 0.35), transparent 50%),
-        linear-gradient(180deg, #060a12 0%, #0e1624 100%) !important;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(216, 178, 115, 0.07), transparent 46%),
+        radial-gradient(circle at 88% 82%, rgba(216, 178, 115, 0.04), transparent 52%);
     color: var(--color-text-primary);
     min-height: 100vh;
     display: flex;
@@ -19,30 +18,30 @@ body.poster-page-root {
 
 /* Header Adjustments */
 body.poster-page-root .site-header {
-    background: rgba(6, 10, 18, 0.85);
+    background: rgba(13, 15, 22, 0.88);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(216, 178, 115, 0.10);
 }
 
 body.poster-page-root .site-logo {
-    color: #fbf2d8;
+    color: var(--ink);
 }
 
 body.poster-page-root .site-nav a {
-    color: #ede3d2;
+    color: var(--ink-soft);
 }
 
 body.poster-page-root .site-nav a:hover {
-    color: #fbf2d8;
+    color: var(--ink);
 }
 
 body.poster-page-root .btn-ghost {
-    border-color: rgba(255, 255, 255, 0.15);
-    color: #ede3d2;
+    border-color: rgba(216, 178, 115, 0.18);
+    color: var(--ink-soft);
 }
 
 body.poster-page-root .btn-ghost:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(216, 178, 115, 0.07);
     color: white;
 }
 
@@ -65,14 +64,15 @@ body.poster-page-root .btn-ghost:hover {
 
 /* Sidebar Styles */
 .workspace-sidebar {
-    background: rgba(255, 255, 255, 0.03);
+    min-width: 0;
+    background: rgba(216, 178, 115, 0.04);
     backdrop-filter: blur(16px);
-    border-inline: 1px solid rgba(255, 255, 255, 0.06);
+    border-inline: 1px solid rgba(216, 178, 115, 0.07);
     padding: var(--space-xl) var(--space-lg);
     display: flex;
     flex-direction: column;
     gap: var(--space-lg);
-    color: #f5ede0;
+    color: var(--ink-soft);
     max-height: calc(100vh - 64px);
     overflow-y: auto;
 }
@@ -87,7 +87,7 @@ body.poster-page-root .btn-ghost:hover {
 
 .sidebar-title {
     font-size: var(--font-size-lg);
-    color: #fbf2d8;
+    color: var(--ink);
     font-weight: 600;
 }
 
@@ -106,11 +106,11 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 .theme-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(216, 178, 115, 0.04);
+    border: 1px solid rgba(216, 178, 115, 0.07);
     border-radius: var(--radius-md);
     padding: var(--space-sm);
-    color: #ede3d2;
+    color: var(--ink-soft);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -122,16 +122,16 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 .theme-card:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(200, 166, 115, 0.4);
+    background: rgba(216, 178, 115, 0.07);
+    border-color: rgba(216, 178, 115, 0.4);
     transform: translateY(-1px);
 }
 
 .theme-card.active {
-    background: rgba(200, 166, 115, 0.08);
+    background: rgba(216, 178, 115, 0.08);
     border-color: var(--color-gold);
-    box-shadow: 0 4px 20px rgba(200, 166, 115, 0.06);
-    color: #fbf2d8;
+    box-shadow: 0 4px 20px rgba(216, 178, 115, 0.06);
+    color: var(--ink);
     font-weight: 600;
 }
 
@@ -139,7 +139,7 @@ body.poster-page-root .btn-ghost:hover {
     width: 48px;
     height: 48px;
     border-radius: var(--radius-sm);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(216, 178, 115, 0.12);
 }
 
 .night-preview {
@@ -197,7 +197,7 @@ body.poster-page-root .btn-ghost:hover {
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(216, 178, 115, 0.10);
     transition: all var(--transition-slow);
 }
 
@@ -234,13 +234,13 @@ body.poster-page-root .btn-ghost:hover {
     top: 0;
     inset-inline: 0;
     bottom: 0;
-    background: rgba(6, 10, 18, 0.85);
+    background: rgba(13, 15, 22, 0.88);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: var(--space-md);
-    color: #ede3d2;
+    color: var(--ink-soft);
     z-index: 10;
     font-size: var(--font-size-sm);
     backdrop-filter: blur(4px);
@@ -254,7 +254,7 @@ body.poster-page-root .btn-ghost:hover {
 .spinner {
     width: 32px;
     height: 32px;
-    border: 2px solid rgba(200, 166, 115, 0.15);
+    border: 2px solid rgba(216, 178, 115, 0.15);
     border-top-color: var(--color-gold);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
@@ -275,6 +275,7 @@ body.poster-page-root .btn-ghost:hover {
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
+    min-width: 0;
 }
 
 .control-row {
@@ -284,19 +285,21 @@ body.poster-page-root .btn-ghost:hover {
 
 .flex-1 {
     flex: 1;
+    min-width: 0;
 }
 
 .control-group label {
     font-size: var(--font-size-sm);
-    color: #ede3d2;
+    overflow-wrap: anywhere;
+    color: var(--ink-soft);
     font-weight: 500;
 }
 
 .control-group textarea {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(216, 178, 115, 0.04);
+    border: 1px solid rgba(216, 178, 115, 0.12);
     border-radius: var(--radius-md);
-    color: #ffffff;
+    color: var(--ink);
     font-family: var(--font-primary);
     font-size: var(--font-size-sm);
     padding: 10px 14px;
@@ -305,10 +308,10 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 .control-group select {
-    background-color: #0d1527 !important;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: var(--surface) !important;
+    border: 1px solid rgba(216, 178, 115, 0.12);
     border-radius: var(--radius-md);
-    color: #ede3d2 !important;
+    color: var(--ink-soft) !important;
     font-family: var(--font-primary);
     font-size: var(--font-size-sm);
     padding: 10px 14px;
@@ -317,20 +320,20 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 .control-group select option {
-    background-color: #0d1527 !important;
-    color: #ede3d2 !important;
+    background-color: var(--surface) !important;
+    color: var(--ink-soft) !important;
 }
 
 .control-group textarea:focus {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-hover);
     border-color: var(--color-gold);
-    box-shadow: 0 0 12px rgba(200, 166, 115, 0.15);
+    box-shadow: 0 0 0 1px var(--color-gold);
 }
 
 .control-group select:focus {
-    background-color: #0d1527 !important;
+    background-color: var(--surface) !important;
     border-color: var(--color-gold);
-    box-shadow: 0 0 12px rgba(200, 166, 115, 0.15);
+    box-shadow: 0 0 0 1px var(--color-gold);
 }
 
 .control-group textarea {
@@ -356,7 +359,7 @@ body.poster-page-root .btn-ghost:hover {
     flex: 1;
     accent-color: var(--color-gold);
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(216, 178, 115, 0.07);
     height: 4px;
     border-radius: 999px;
 }
@@ -378,10 +381,10 @@ body.poster-page-root .btn-ghost:hover {
 
 .ratio-btn {
     background: rgba(255, 255, 255, 0.01);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(216, 178, 115, 0.07);
     border-radius: var(--radius-md);
     padding: var(--space-sm);
-    color: #ede3d2;
+    color: var(--ink-soft);
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -392,14 +395,14 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 .ratio-btn:hover {
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(200, 166, 115, 0.25);
+    background: rgba(216, 178, 115, 0.05);
+    border-color: rgba(216, 178, 115, 0.25);
 }
 
 .ratio-btn.active {
-    background: rgba(200, 166, 115, 0.08);
+    background: rgba(216, 178, 115, 0.08);
     border-color: var(--color-gold);
-    color: #fbf2d8;
+    color: var(--ink);
     font-weight: 500;
 }
 
@@ -447,15 +450,15 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 body.poster-page-root .btn-primary {
-    background: var(--color-gold);
-    color: #0b111e;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
     font-weight: 600;
-    box-shadow: 0 6px 20px rgba(200, 166, 115, 0.2);
+    box-shadow: 0 6px 20px rgba(216, 178, 115, 0.2);
 }
 
 body.poster-page-root .btn-primary:hover {
-    background: #e2c092;
-    box-shadow: 0 8px 24px rgba(200, 166, 115, 0.35);
+    background: var(--color-accent-hover);
+    box-shadow: var(--shadow-card);
     transform: translateY(-1.5px);
 }
 
@@ -550,8 +553,8 @@ body.poster-page-root .btn-primary:hover {
     background: rgba(11, 17, 30, 0.88);
     backdrop-filter: blur(16px) saturate(120%);
     -webkit-backdrop-filter: blur(16px) saturate(120%);
-    border: 1px solid rgba(200, 166, 115, 0.28);
-    color: #fbf2d8;
+    border: 1px solid rgba(216, 178, 115, 0.28);
+    color: var(--ink);
     padding: 0.8rem 1.8rem;
     border-radius: 99px;
     font-size: var(--font-size-sm);
@@ -606,7 +609,7 @@ body.poster-page-root .btn-primary:hover {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(216, 178, 115, 0.10);
     background: transparent;
     cursor: pointer;
     padding: 3px;
@@ -628,7 +631,7 @@ body.poster-page-root .btn-primary:hover {
 
 /* Premium Default Multi-Color Shimmer Swatch representing the Active Theme Default */
 .color-theme-default {
-    background: linear-gradient(135deg, #111f32 0%, #fbf9f4 50%, #0c0c0e 100%);
+    background: linear-gradient(135deg, #111f32 0%, var(--ink) 50%, #0c0c0e 100%);
     border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
@@ -643,20 +646,20 @@ body.poster-page-root .btn-primary:hover {
 
 /* Publish action emphasis (moved from inline style= for CSP, see #108) */
 .publish-btn {
-    background-color: var(--color-accent, #3E7B5C);
+    background-color: var(--color-accent);
     color: var(--color-on-accent);
     margin-top: 10px;
 }
 
 .color-btn:hover {
     transform: scale(1.12);
-    border-color: rgba(200, 166, 115, 0.45);
+    border-color: rgba(216, 178, 115, 0.45);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .color-btn.active {
     border-color: var(--color-gold);
-    box-shadow: 0 0 12px rgba(200, 166, 115, 0.35);
+    box-shadow: 0 0 12px rgba(216, 178, 115, 0.35);
     transform: scale(1.08);
 }
 
@@ -668,11 +671,11 @@ body.poster-page-root .btn-primary:hover {
     left: 50%;
     transform: translateX(-50%) translateY(-6px);
     background: rgba(13, 21, 39, 0.95);
-    color: #ede3d2;
+    color: var(--ink-soft);
     font-size: 10px;
     padding: 4px 8px;
     border-radius: 4px;
-    border: 1px solid rgba(200, 166, 115, 0.25);
+    border: 1px solid rgba(216, 178, 115, 0.25);
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
@@ -715,8 +718,8 @@ body.poster-page-root .btn-primary:hover {
 }
 
 .preset-chip:hover {
-    background: #0E352C;
-    color: #FFFFFF;
+    background: var(--surface);
+    color: var(--ink);
 }
 
 .brand-toggle-label {
@@ -751,8 +754,8 @@ body.poster-page-root .btn-primary:hover {
 }
 
 .studio-tab.is-active {
-    background: #0E352C;
-    color: #FFFFFF;
+    background: var(--surface);
+    color: var(--ink);
 }
 
 .swatch-btn {

@@ -133,7 +133,7 @@ export class TreeAnimations {
             // Soil-merging gradient (fades to 0 opacity)
             const rootGrad = ctx.createLinearGradient(x, y, endX, endY);
             rootGrad.addColorStop(0, '#2e1e0f'); // trunk brown
-            rootGrad.addColorStop(1, 'rgba(11, 20, 36, 0)'); // deep indigo bg color
+            rootGrad.addColorStop(1, 'rgba(13, 15, 22, 0)'); // deep indigo bg color
 
             ctx.strokeStyle = rootGrad;
             ctx.lineWidth = trunkThickness * (0.5 - i * 0.05);
